@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spotify - Música para todos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Spotify inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5.4 9.1c4.4-1.3 9.1-.9 13.2 1.2M6.3 12.5c3.7-1 7.7-.7 11.2 1M7.2 15.7c2.9-.7 6.1-.5 8.8.8" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Spotify</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Inicio</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Buscar</span>
+        </button>
+      </nav>
+
+      <button class="nav-item library-link" data-view="library">
+        <svg viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M12 5l7-2v16l-7 2z"/></svg>
+        <span>Tu biblioteca</span>
+        <span class="plus" id="add-library" aria-label="Crear biblioteca">＋</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <a href="#" data-view="legal">Legal</a>
+        <a href="#" data-view="privacy">Centro de privacidad</a>
+        <a href="#" data-view="privacy-policy">Política de Privacidad</a>
+        <a href="#" data-view="cookies">Cookies</a>
+        <a href="#" data-view="privacy-policy">Sobre los anuncios</a>
+        <a href="#">Accesibilidad</a>
+        <a href="#" data-view="privacy-policy">Notice at Collection</a>
+        <button class="privacy-choice" id="privacy-choice" type="button" aria-pressed="false">
+          <span>Your Privacy Choices</span><span class="choice-icon" aria-hidden="true">✓×</span>
+        </button>
+        <a href="#" data-view="cookies">Cookies</a>
+        <button class="language" type="button"><span>◎</span> Español de Latinoamérica</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="history">
+          <button id="back" aria-label="Atrás">‹</button>
+          <button id="forward" aria-label="Adelante">›</button>
+        </div>
+        <label class="searchbar" id="searchbar">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="global-search" type="search" placeholder="¿Qué quieres escuchar?" autocomplete="off">
+        </label>
+        <div class="account">
+          <button class="text-button" data-dialog="signup">Regístrate</button>
+          <button class="login-button" data-dialog="login">Iniciar sesión</button>
+        </div>
+      </header>
+
+      <section class="view active" id="home-view">
+        <div class="cards-grid" id="home-cards"></div>
+        <footer class="home-footer">
+          <a class="brand footer-logo" href="#" data-view="home" aria-label="Spotify inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5.4 9.1c4.4-1.3 9.1-.9 13.2 1.2M6.3 12.5c3.7-1 7.7-.7 11.2 1M7.2 15.7c2.9-.7 6.1-.5 8.8.8" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Spotify</span>
+          </a>
+          <div class="footer-column">
+            <h2>Compañía</h2>
+            <a href="https://www.spotify.com/about-us/contact/">Acerca de</a>
+            <a href="https://www.lifeatspotify.com/">Empleo</a>
+            <a href="https://newsroom.spotify.com/">For the Record</a>
+          </div>
+          <div class="footer-column">
+            <h2>Comunidades</h2>
+            <a href="https://artists.spotify.com/">Para artistas</a>
+            <a href="https://developer.spotify.com/">Desarrolladores</a>
+            <a href="https://ads.spotify.com/">Publicidad</a>
+            <a href="https://investors.spotify.com/">Inversionistas</a>
+            <a href="https://spotify.com/">Proveedores</a>
+          </div>
+          <div class="footer-column">
+            <h2>Enlaces útiles</h2>
+            <a href="https://support.spotify.com/">Ayuda</a>
+            <a href="https://open.spotify.com/">Reproductor web</a>
+            <a href="https://www.spotify.com/download/">App móvil gratis</a>
+            <a href="#" data-view="privacy">Centro de privacidad</a>
+            <a href="#" data-view="privacy-policy">Política de Privacidad</a>
+          </div>
+          <div class="footer-socials" aria-label="Redes sociales">
+            <a href="https://www.instagram.com/spotify/" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="18" cy="6" r="1"/></svg>
+            </a>
+            <a href="https://x.com/spotify" aria-label="X" title="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.4 6.6L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Spotify/" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7Z"/></svg>
+            </a>
+          </div>
+        </footer>
+      </section>
+
+      <section class="view" id="search-view">
+        <h1>Explorar todo</h1>
+        <div class="browse-grid" id="browse-grid"></div>
+      </section>
+
+      <section class="view" id="library-view">
+        <h1>Tu biblioteca</h1>
+        <div class="library-tools">
+          <button class="chip active">Listas</button>
+          <button class="chip">Artistas</button>
+          <button class="chip">Álbumes</button>
+        </div>
+        <div class="empty-library" id="empty-library">
+          <h2>Crea tu primera playlist</h2>
+          <p>Es muy fácil, y te echaremos una mano.</p>
+          <button class="pill" id="create-playlist">Crear playlist</button>
+        </div>
+      </section>
+
+      <section class="view policy-view legal-page" id="legal-view">
+        <nav class="legal-tabs" aria-label="Secciones legales">
+          <a href="#" data-view="legal" aria-current="page">Legal</a>
+          <a href="#" data-view="legal">Términos y Condiciones de Uso</a>
+          <a href="#" data-view="copyright">Política de derechos de autor</a>
+          <a href="#" data-view="privacy-policy">Política de Privacidad</a>
+          <a href="#" data-view="user-guidelines">Directrices para el usuario</a>
+          <a href="#" data-view="paid-terms">Condiciones de suscripción de pago</a>
+        </nav>
+        <h1>Términos de uso de Spotify</h1>
+        <p class="date">Vigentes a partir del 24 de marzo de 2023</p>
+        <p>Resumen informativo de los apartados del texto compartido. No sustituye el documento legal completo ni constituye asesoría legal.</p>
+        <nav class="policy-nav legal-index" aria-label="Apartados de los términos de uso">
+          <a href="#terms-intro">1. Introducción</a>
+          <a href="#terms-service">2. El servicio Spotify</a>
+          <a href="#terms-use">3. Tu uso del servicio Spotify</a>
+          <a href="#terms-content">4. Contenido y derechos de propiedad intelectual</a>
+          <a href="#terms-support">5. Atención al cliente, información, preguntas y quejas</a>
+          <a href="#terms-disputes">6. Problemas y disputas</a>
+          <a href="#terms-about">7. Sobre estos Términos</a>
+        </nav>
+        <section id="terms-intro"><h2>1. Introducción</h2><p>Estos términos describen las condiciones generales para acceder y utilizar el servicio de Spotify y su contenido. Al registrarse o usar el servicio, el usuario acepta las condiciones aplicables.</p></section>
+        <section id="terms-service"><h2>2. El servicio Spotify</h2><p>Spotify ofrece distintas opciones de servicio, algunas gratuitas y otras de pago. La disponibilidad de funciones, contenidos, pruebas y servicios de terceros puede variar y estar sujeta a condiciones adicionales.</p></section>
+        <section id="terms-use"><h2>3. Tu uso del servicio Spotify</h2><p>El usuario es responsable de proteger su cuenta y usar el servicio de forma personal, conforme a las reglas aplicables. El acceso al contenido está sujeto a permisos limitados y no transfiere su propiedad.</p><p>Las suscripciones pueden renovarse automáticamente. Los precios, pagos, cancelaciones y reembolsos dependen del plan y de las condiciones comunicadas al contratarlo.</p></section>
+        <section id="terms-content"><h2>4. Contenido y derechos de propiedad intelectual</h2><p>El contenido y las marcas pertenecen a Spotify o a sus licenciantes. El uso del servicio debe respetar los derechos de propiedad intelectual, las directrices de usuario y las leyes aplicables.</p></section>
+        <section id="terms-support"><h2>5. Atención al cliente, información, preguntas y quejas</h2><p>Las consultas sobre la cuenta, pagos o el servicio deben gestionarse mediante los canales de atención al cliente de Spotify.</p></section>
+        <section id="terms-disputes"><h2>6. Problemas y disputas</h2><p>Esta sección trata sobre la suspensión o cierre del servicio, garantías, responsabilidad y procedimientos para resolver disputas. Las condiciones legales pueden depender de la jurisdicción del usuario.</p></section>
+        <section id="terms-about"><h2>7. Sobre estos Términos</h2><p>Los términos pueden actualizarse y las versiones aplicables dependen de la fecha y región del usuario. Revisa siempre la documentación oficial vigente antes de tomar decisiones legales.</p></section>
+      </section>
+
+      <section class="view policy-view legal-page copyright-page" id="copyright-view">
+        <nav class="legal-tabs" aria-label="Secciones legales">
+          <a href="#" data-view="legal">Legal</a>
+          <a href="#" data-view="legal">Términos y Condiciones de Uso</a>
+          <a href="#" data-view="copyright" aria-current="page">Política de derechos de autor</a>
+          <a href="#" data-view="privacy-policy">Política de Privacidad</a>
+          <a href="#" data-view="user-guidelines">Directrices para el usuario</a>
+          <a href="#" data-view="paid-terms">Condiciones de suscripción de pago</a>
+        </nav>
+        <h1>Política de derechos de autor de Spotify</h1>
+        <p class="date">Última actualización: 17 de octubre de 2012</p>
+        <p>Spotify respeta los derechos de propiedad intelectual. Si eres titular de derechos o su representante y consideras que material disponible en el servicio infringe una obra protegida, puedes presentar una notificación para que se revise.</p>
+        <p>La notificación puede enviarse al agente designado de derechos de autor de Spotify:</p>
+        <address>Spotify USA Inc.<br>Atención: Departamento Legal, Agente de Derechos de Autor<br>4 World Trade Center, 150 Greenwich Street, piso 62<br>Nueva York, NY 10007<br><a href="mailto:infringement-claim@spotify.com">infringement-claim@spotify.com</a></address>
+        <p>Para ayudar a identificar y evaluar la reclamación, incluye cuando corresponda:</p>
+        <ol>
+          <li>La firma física o electrónica del titular o de una persona autorizada para representarlo.</li>
+          <li>La identificación de cada obra protegida que presuntamente fue infringida.</li>
+          <li>La ubicación del material denunciado dentro del servicio, con detalles suficientes para encontrarlo.</li>
+          <li>Los datos de contacto de quien presenta la notificación.</li>
+          <li>Una declaración de buena fe de que el uso señalado no está autorizado por el titular, su agente o la ley.</li>
+          <li>Una declaración de que la información es correcta y que quien reclama está autorizado para hacerlo.</li>
+        </ol>
+        <p>Spotify puede cancelar, en circunstancias apropiadas, las cuentas de usuarios que infrinjan repetidamente los derechos de autor.</p>
+        <footer class="home-footer legal-footer">
+          <a class="brand footer-logo" href="#" data-view="home" aria-label="Spotify inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5.4 9.1c4.4-1.3 9.1-.9 13.2 1.2M6.3 12.5c3.7-1 7.7-.7 11.2.8" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Spotify</span>
+          </a>
+          <div class="footer-column">
+            <h2>Compañía</h2>
+            <a href="https://www.spotify.com/about-us/contact/">Acerca de</a>
+            <a href="https://www.lifeatspotify.com/">Empleo</a>
+            <a href="https://newsroom.spotify.com/">For the Record</a>
+          </div>
+          <div class="footer-column">
+            <h2>COMUNIDADES</h2>
+            <a href="https://artists.spotify.com/">Para artistas</a>
+            <a href="https://developer.spotify.com/">Desarrolladores</a>
+            <a href="https://ads.spotify.com/">Publicidad</a>
+            <a href="https://investors.spotify.com/">Inversores</a>
+            <a href="https://spotify.com/">Proveedores</a>
+          </div>
+          <div class="footer-column">
+            <h2>ENLACES ÚTILES</h2>
+            <a href="https://support.spotify.com/">Ayuda</a>
+            <a href="https://open.spotify.com/">Reproductor web</a>
+            <a href="https://www.spotify.com/download/">App móvil gratis</a>
+          </div>
+          <div class="footer-socials" aria-label="Redes sociales">
+            <a href="https://www.instagram.com/spotify/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="18" cy="6" r="1"/></svg></a>
+            <a href="https://x.com/spotify" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.7 22H2.5l7.3-8.4L1.8 2h6.5l4.4 6.6L18.9 2Zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20Z"/></svg></a>
+            <a href="https://www.facebook.com/Spotify/" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.8v8h3.7Z"/></svg></a>
+          </div>
+        </footer>
+      </section>
+
+      <section class="view policy-view legal-page" id="user-guidelines-view">
+        <nav class="legal-tabs" aria-label="Secciones legales">
+          <a href="#" data-view="legal">Legal</a><a href="#" data-view="legal">Términos y Condiciones de Uso</a>
+          <a href="#" data-view="copyright">Política de derechos de autor</a><a href="#" data-view="privacy-policy">Política de Privacidad</a>
+          <a href="#" data-view="user-guidelines" aria-current="page">Directrices para el usuario</a><a href="#" data-view="paid-terms">Condiciones de suscripción de pago</a>
+        </nav>
+        <h1>Directrices para el usuario</h1>
+        <p>Estas directrices resumen cómo contribuir a que Spotify sea un espacio seguro y agradable. Respeta las leyes, los derechos de otras personas y la propiedad intelectual; no publiques contenido ilegal, abusivo, engañoso o que infrinja derechos.</p>
+        <p>El uso indebido del servicio o el incumplimiento de las reglas puede dar lugar a la retirada de contenido o a medidas sobre la cuenta, de acuerdo con las condiciones aplicables.</p>
+      </section>
+
+      <section class="view policy-view legal-page" id="paid-terms-view">
+        <nav class="legal-tabs" aria-label="Secciones legales">
+          <a href="#" data-view="legal">Legal</a><a href="#" data-view="legal">Términos y Condiciones de Uso</a>
+          <a href="#" data-view="copyright">Política de derechos de autor</a><a href="#" data-view="privacy-policy">Política de Privacidad</a>
+          <a href="#" data-view="user-guidelines">Directrices para el usuario</a><a href="#" data-view="paid-terms" aria-current="page">Condiciones de suscripción de pago</a>
+        </nav>
+        <h1>Condiciones de suscripción de pago</h1>
+        <p>Las suscripciones de pago se cobran según el plan, el precio y el periodo informados al momento de contratar. Las suscripciones pueden renovarse automáticamente hasta que se cancelen siguiendo las instrucciones del proveedor de la suscripción.</p>
+        <p>La disponibilidad, facturación, impuestos, pruebas, cambios de precio y reembolsos dependen del plan y de las condiciones aplicables. Revisa los términos vigentes de tu suscripción antes de realizar cambios.</p>
+      </section>
+
+      <section class="view privacy-view" id="privacy-view">
+        <aside class="privacy-menu" aria-label="Temas de privacidad">
+          <a class="active" href="#comprender">Comprender la<br>privacidad en Spotify</a>
+          <a href="#datos">Qué datos personales<br>recopilamos</a>
+          <a href="#por-que">Por qué recopilamos<br>datos personales</a>
+          <a href="#protegemos">Cómo protegemos sus<br>datos personales</a>
+          <a href="#compartimos">¿Cómo compartimos /<br>transferimos tus datos<br>personales?</a>
+          <a href="#derechos">Sus derechos de datos<br>personales</a>
+        </aside>
+        <article class="privacy-content">
+          <h1 id="comprender">Comprender la privacidad en Spotify</h1>
+          <p class="privacy-intro">En Spotify, queremos ofrecerte la mejor experiencia posible. Para ello, utilizamos algunos datos personales sobre usted para ofrecerle su servicio personalizado de Spotify y desarrollar la mejor plataforma de audio para oyentes y creadores. También estamos comprometidos con la protección de la privacidad y seguridad de tus datos. Consulta los recursos de privacidad a continuación y mira el video en esta página para saber más.</p>
+          <ol>
+            <li>Nuestro <strong>Centro de Privacidad</strong> es un centro fácil de usar que explica los elementos clave de nuestra Política de Privacidad: los datos que recopilamos, cómo los usamos y protegemos, y tus derechos y controles sobre ellos.</li>
+            <li>Nuestra <a href="#" data-view="privacy-policy">Política de Privacidad</a> completa contiene todos los detalles importantes.</li>
+            <li>Nuestras <strong>páginas de soporte de Spotify en Privacidad y Seguridad</strong> ofrecen soporte adicional y respuestas a preguntas frecuentes.</li>
+            <li>Nuestra <strong>guía de Spotify para padres y tutores</strong> ofrece consejos sobre cómo apoyar y proteger a tu hijo adolescente al utilizar los servicios de Spotify.</li>
+            <li>Si aún buscas ayuda, puedes <a href="mailto:privacy@spotify.com">ponerte en contacto con nosotros</a>.</li>
+          </ol>
+          <section id="datos"><h2>Qué datos personales recopilamos</h2><p>Recopilamos datos de registro, información de uso, preferencias de escucha y datos técnicos necesarios para prestar y mejorar el servicio.</p></section>
+          <section id="por-que"><h2>Por qué recopilamos datos personales</h2><p>Usamos estos datos para personalizar recomendaciones, mantener la seguridad, mejorar el producto y proporcionar soporte.</p></section>
+        </article>
+      </section>
+
+      <section class="view policy-view privacy-policy-page" id="privacy-policy-view">
+        <nav class="legal-tabs" aria-label="Secciones legales">
+          <a href="#" data-view="legal">Legal</a><a href="#" data-view="legal">Términos y Condiciones de Uso</a>
+          <a href="#" data-view="copyright">Política de derechos de autor</a><a href="#" data-view="privacy-policy" aria-current="page">Política de Privacidad</a>
+          <a href="#" data-view="user-guidelines">Directrices para el usuario</a><a href="#" data-view="paid-terms">Condiciones de suscripción de pago</a>
+        </nav>
+        <h1>Política de privacidad de Spotify</h1>
+        <p class="date">Con efecto desde el 29 de junio de 2023</p>
+        <p>Resumen de los principales temas de privacidad: derechos, datos recopilados, usos y medidas de protección.</p>
+        <ol class="policy-index">
+          <li><a href="#policy-about">Acerca de esta Política</a></li>
+          <li><a href="#policy-rights">Sus derechos y controles sobre datos personales</a></li>
+          <li><a href="#policy-data">Datos personales que recopilamos sobre usted</a></li>
+          <li><a href="#policy-use">Nuestra finalidad para utilizar sus datos personales</a></li>
+          <li><a href="#policy-disclosure">Divulgación de sus datos personales</a></li>
+          <li><a href="#policy-retention">Retención de datos</a></li>
+          <li><a href="#policy-transfers">Transferencia a otros países</a></li>
+          <li><a href="#policy-security">Mantener seguros sus datos personales</a></li>
+          <li><a href="#policy-children">Niños</a></li>
+          <li><a href="#policy-changes">Cambios en esta Política</a></li>
+          <li><a href="#policy-contact">Cómo contactarnos</a></li>
+        </ol>
+        <section id="policy-about"><h2>1. Acerca de esta Política</h2><p>La política explica cómo se procesan los datos personales al utilizar Spotify: sus aplicaciones, sitios, servicios de streaming, atención al cliente y funciones conectadas. Los servicios adicionales pueden tener avisos propios.</p></section>
+        <section id="policy-rights"><h2>2. Tus derechos y controles sobre datos personales</h2><p>Según las leyes aplicables, puedes solicitar acceso a tus datos, corregirlos, pedir su eliminación, obtener una copia o retirar ciertos consentimientos. Algunas opciones están disponibles en la configuración de privacidad de tu cuenta; otras solicitudes pueden requerir verificar tu identidad.</p><ul><li>Consulta o descarga tus datos desde la configuración de privacidad.</li><li>Actualiza los datos de tu perfil desde la configuración de la cuenta.</li><li>Gestiona anuncios personalizados y preferencias de comunicación en sus controles correspondientes.</li></ul></section>
+        <section id="policy-data"><h2>3. Datos personales que recopilamos</h2><p>Las categorías pueden incluir información de cuenta y perfil; actividad e interacciones con el servicio; datos técnicos del dispositivo y conexión; ubicación general; datos de pagos y compras; y respuestas a encuestas. También se puede recibir información de servicios que conectes, socios de autenticación y proveedores.</p></section>
+        <section id="policy-use"><h2>4. Nuestra finalidad para utilizar tus datos personales</h2><p>Los datos ayudan a crear y mantener tu cuenta, ofrecer música y funciones, personalizar recomendaciones, procesar pagos, atender solicitudes, mejorar el servicio, realizar análisis y encuestas, cumplir obligaciones legales y proteger las cuentas frente al fraude o el uso indebido.</p></section>
+        <section id="policy-disclosure"><h2>5. Divulgación de tus datos personales</h2><p>La información puede compartirse cuando sea necesario para prestar el servicio, por ejemplo con proveedores técnicos y de pagos, socios que elijas conectar, titulares de derechos o autoridades cuando la ley lo exija. La información que publiques en un perfil o lista pública puede ser visible para otras personas.</p></section>
+        <section id="policy-retention"><h2>6. Retención de datos</h2><p>El tiempo de conservación depende del tipo de información y del motivo por el que se procesa. Algunos datos se conservan mientras la cuenta esté activa; otros pueden mantenerse durante el tiempo necesario para prestar el servicio, cumplir la ley, resolver disputas o proteger la plataforma.</p></section>
+        <section id="policy-transfers"><h2>7. Transferencia a otros países</h2><p>Spotify y sus proveedores pueden procesar información en países distintos al tuyo. Cuando corresponde, se aplican medidas y salvaguardas para proteger los datos durante esas transferencias.</p></section>
+        <section id="policy-security"><h2>8. Mantener seguros tus datos personales</h2><p>Se utilizan medidas administrativas, técnicas y organizativas destinadas a proteger la información. También puedes ayudar a proteger tu cuenta usando una contraseña segura y manteniendo privados tus datos de acceso.</p></section>
+        <section id="policy-children"><h2>9. Niños</h2><p>Spotify ofrece sus servicios conforme a los requisitos de edad y las normas aplicables en cada región. Las experiencias destinadas a menores pueden contar con condiciones y protecciones adicionales.</p></section>
+        <section id="policy-changes"><h2>10. Cambios en esta Política</h2><p>La política puede actualizarse cuando cambien los servicios, las prácticas de datos o los requisitos legales. Si los cambios son importantes, se comunicarán por los canales apropiados.</p></section>
+        <section id="policy-contact"><h2>11. Cómo contactarnos</h2><p>Para preguntas o solicitudes sobre privacidad, utiliza los canales de contacto oficiales de Spotify.</p></section>
+      </section>
+
+      <section class="view policy-view" id="cookies-view">
+        <nav class="policy-nav">
+          <a href="#legal">Legal</a><a href="#cookies">Términos y Condiciones de Uso</a><a href="#privacy">Política de derechos de autor</a><a href="#cookies">Política de Privacidad</a><a href="#directrices">Directrices para el usuario</a>
+        </nav>
+        <h1 id="cookies">Política de cookies de Spotify</h1>
+        <p class="date">Con efecto desde el 29 de mayo de 2023</p>
+        <ol class="cookie-index">
+          <li><a href="#que-son">¿Qué son las cookies?</a></li>
+          <li><a href="#como-usamos">¿Cómo usamos las cookies?</a></li>
+          <li><a href="#gestionar">Opciones para gestionar cookies y anuncios basados en intereses</a></li>
+          <li><a href="#actualizaciones">Actualizaciones de esta Política</a></li>
+          <li><a href="#contacto">Cómo contactarnos</a></li>
+        </ol>
+        <section id="que-son"><h2>1. ¿Qué son las cookies?</h2><p>Las cookies son pequeños archivos de texto que se descargan en tu dispositivo cuando visitas un sitio web. Ayudan a recordar preferencias y permiten que los servicios funcionen correctamente.</p></section>
+        <section id="como-usamos"><h2>2. ¿Cómo usamos las cookies?</h2><p>Spotify utiliza cookies estrictamente necesarias y cookies opcionales para mejorar la navegación, recordar tus preferencias y ofrecer anuncios relevantes.</p></section>
+        <table><thead><tr><th>Tipo de cookie</th><th>Propósito</th></tr></thead><tbody><tr><td>Cookies estrictamente necesarias</td><td>Permiten iniciar sesión, configurar preferencias y utilizar los servicios de Spotify.</td></tr><tr><td>Cookies de rendimiento</td><td>Ayudan a entender cómo los usuarios encuentran y utilizan el sitio para mejorar su rendimiento.</td></tr><tr><td>Cookies funcionales</td><td>Permiten recordar tus decisiones y personalizar la experiencia.</td></tr></tbody></table>
+        <section id="gestionar"><h2>3. Opciones para gestionar cookies y anuncios basados en intereses</h2><p>Puedes configurar tu navegador para aceptar, rechazar o eliminar cookies. Algunas funciones pueden dejar de estar disponibles si desactivas las cookies necesarias.</p></section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+      <h2 id="modal-title">Inicia sesión</h2>
+      <form id="auth-form">
+        <label>Correo electrónico<input id="email" type="email" placeholder="nombre@correo.com" required></label>
+        <label>Contraseña<input id="password" type="password" placeholder="Contraseña" required minlength="6"></label>
+        <button class="pill" type="submit" id="auth-submit">Iniciar sesión</button>
+      </form>
+      <p class="form-message" id="form-message"></p>
+    </div>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
